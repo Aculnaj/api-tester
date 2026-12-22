@@ -39,6 +39,7 @@ Access the hosted version directly at **https://aculnaj.github.io/api-tester**
 ### UI Features
 - 🎨 Clean responsive design
 - 🌙 Dark/Light/System theme support
+- 🔀 Switch between the new and the classic design (header)
 - 📱 Responsive layout (mobile-friendly)
 - 💾 Local storage for settings persistence
 - 📋 Configuration save/export/import
@@ -79,13 +80,15 @@ Visit **https://aculnaj.github.io/api-tester** to use the tool directly.
 │   ├── forms.css       # Form elements
 │   ├── buttons.css     # Button styles
 │   ├── output.css      # Output area styles
-│   └── animations.css  # Animations and transitions
+│   ├── animations.css  # Animations and transitions
+│   └── classic/        # Stylesheets of the classic design
 ├── js/
 │   ├── utils.js        # Utility functions
 │   ├── storage.js      # Local storage management
 │   ├── app.js          # Main application logic
 │   ├── ui/
 │   │   ├── theme.js    # Theme management
+│   │   ├── design.js   # New/classic design switch
 │   │   ├── tabs.js     # Tab navigation
 │   │   ├── sidebar.js  # Sidebar functionality
 │   │   ├── forms.js    # Form handling
