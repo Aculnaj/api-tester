@@ -1,0 +1,49 @@
+/* ============================================
+   API Tester v2 - Classic design bridge
+
+   The other files in this folder are the original stylesheets, unchanged.
+   This one adapts them to the markup shared with the new design.
+   ============================================ */
+
+.modern-only,
+.trace,
+.stat-swatch {
+    display: none !important;
+}
+
+.header-title {
+    font: inherit;
+}
+
+label.toggle-option {
+    cursor: pointer;
+}
+
+.design-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    margin-right: var(--spacing-2);
+    white-space: nowrap;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .header-title {
+        display: none;
+    }
+
+    .design-row {
+        margin-right: 0;
+    }
+}
+
+/* The design switch needs the space of the logo */
+@media (max-width: 380px) {
+    .header-logo-icon {
+        display: none;
+    }
+}

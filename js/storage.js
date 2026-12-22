@@ -7,6 +7,7 @@ const Storage = {
     // Storage keys
     KEYS: {
         THEME: 'api-tester-theme',
+        DESIGN: 'api-tester-design',
         PROVIDER_SETTINGS: 'api-tester-provider',
         SAVED_CONFIGS: 'api-tester-configs',
         LAST_TAB: 'api-tester-last-tab',
@@ -116,6 +117,24 @@ const Storage = {
      */
     setTheme(theme) {
         this.set(this.KEYS.THEME, theme);
+    },
+
+    // ==================== Design ====================
+
+    /**
+     * Get saved design preference
+     * @returns {string} Design name ('modern' or 'classic')
+     */
+    getDesign() {
+        return this.get(this.KEYS.DESIGN, 'modern');
+    },
+
+    /**
+     * Save design preference
+     * @param {string} design - Design name
+     */
+    setDesign(design) {
+        this.set(this.KEYS.DESIGN, design);
     },
 
     // ==================== Provider Settings ====================

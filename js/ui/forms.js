@@ -53,7 +53,8 @@ const Forms = {
         triggers.forEach(trigger => {
             trigger.addEventListener('click', () => {
                 const collapsible = trigger.closest('.collapsible');
-                collapsible.classList.toggle('is-open');
+                const isOpen = collapsible.classList.toggle('is-open');
+                trigger.setAttribute('aria-expanded', isOpen.toString());
             });
         });
     },
@@ -599,10 +600,10 @@ const Forms = {
         const outputArea = document.getElementById('output-area');
         if (outputArea) {
             outputArea.innerHTML = `
-                <svg class="output-area-empty-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                <svg class="output-area-empty-icon classic-only" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                 </svg>
-                <p class="output-area-empty-text">Response will appear here</p>
+                <p class="output-area-empty-text">Press Generate to send the request. The response, its timing and the raw JSON appear here.</p>
             `;
             outputArea.classList.add('output-area-empty');
         }

@@ -16,6 +16,7 @@ const App = {
         // Initialize all modules
         Toast.init();
         Theme.init();
+        Design.init();
         Tabs.init();
         Sidebar.init();
         Forms.init();
@@ -422,16 +423,26 @@ const App = {
         const statsArea = document.getElementById('stats-area');
         if (!statsArea) return;
 
+        const item = (label, value, swatch = '') =>
+            `<div class="stat-item"><span class="stat-label">${swatch && `<span class="stat-swatch ${swatch}"></span>`}${label}</span><span class="stat-value">${value}</span></div>`;
+
+        const total = parseFloat(stats.totalTime) || 0;
+        const wait = type === 'text' ? parseFloat(stats.timeToFirstToken) || 0 : 0;
+
         let html = '';
-        if (stats.totalTime) {
-            html += `<div class="stat-item"><span class="stat-label">Total Time</span><span class="stat-value">${stats.totalTime}s</span></div>`;
+        if (wait > 0 && total > wait) {
+            // Trace: waiting and streaming time drawn to scale
+            const streaming = total - wait;
+            html += `<div class="trace" aria-hidden="true"><span class="trace-wait" style="flex-grow: ${wait}"></span><span class="trace-stream" style="flex-grow: ${streaming}"></span></div>`;
+            html += item('First token', `${wait.toFixed(2)} s`, 'trace-wait');
+            html += item('Streaming', `${streaming.toFixed(2)} s`, 'trace-stream');
         }
+        if (stats.totalTime) html += item('Total time', `${stats.totalTime} s`);
         if (type === 'text') {
-            if (stats.timeToFirstToken) html += `<div class="stat-item"><span class="stat-label">Time to First Token</span><span class="stat-value">${stats.timeToFirstToken}s</span></div>`;
-            if (stats.tokensPerSecond) html += `<div class="stat-item"><span class="stat-label">Tokens/Second</span><span class="stat-value stat-value-accent">${stats.tokensPerSecond}</span></div>`;
-            if (stats.totalTokens) html += `<div class="stat-item"><span class="stat-label">Total Tokens</span><span class="stat-value">${Utils.formatNumber(stats.totalTokens)}</span></div>`;
-            if (stats.promptTokens) html += `<div class="stat-item"><span class="stat-label">Prompt Tokens</span><span class="stat-value">${Utils.formatNumber(stats.promptTokens)}</span></div>`;
-            if (stats.completionTokens) html += `<div class="stat-item"><span class="stat-label">Completion Tokens</span><span class="stat-value">${Utils.formatNumber(stats.completionTokens)}</span></div>`;
+            if (parseFloat(stats.tokensPerSecond) > 0) html += item('Tokens per second', stats.tokensPerSecond);
+            if (stats.promptTokens) html += item('Input tokens', Utils.formatNumber(stats.promptTokens));
+            if (stats.completionTokens) html += item('Output tokens', Utils.formatNumber(stats.completionTokens));
+            if (stats.totalTokens) html += item('Total tokens', Utils.formatNumber(stats.totalTokens));
         }
         if (html) {
             statsArea.innerHTML = html;
@@ -625,11 +636,11 @@ const App = {
 
         container.innerHTML = configs.map(config => `
             <div class="config-item" data-id="${config.id}">
-                <div class="config-item-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
+                <div class="config-item-icon classic-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
                 <div class="config-item-info"><div class="config-item-name">${Utils.escapeHtml(config.name)}</div><div class="config-item-provider">${Providers.getConfig(config.provider).name}</div></div>
                 <div class="config-item-actions">
-                    <button class="config-action-btn restore" title="Restore" data-action="restore"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg></button>
-                    <button class="config-action-btn delete" title="Delete" data-action="delete"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                    <button class="config-action-btn restore" title="Restore" aria-label="Restore configuration" data-action="restore"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg></button>
+                    <button class="config-action-btn delete" title="Delete" aria-label="Delete configuration" data-action="delete"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
                 </div>
             </div>
         `).join('');

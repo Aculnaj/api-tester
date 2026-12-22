@@ -73,6 +73,7 @@ const Sidebar = {
         if (this.overlay) {
             this.overlay.classList.add('is-visible');
         }
+        this.toggleBtn?.setAttribute('aria-expanded', 'true');
         this.isOpen = true;
         document.body.style.overflow = 'hidden';
     },
@@ -87,6 +88,7 @@ const Sidebar = {
         if (this.overlay) {
             this.overlay.classList.remove('is-visible');
         }
+        this.toggleBtn?.setAttribute('aria-expanded', 'false');
         this.isOpen = false;
         document.body.style.overflow = '';
     }

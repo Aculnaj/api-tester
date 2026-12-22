@@ -43,6 +43,7 @@ const Toast = {
     show({ type = 'info', title = '', message = '', duration = this.DEFAULT_DURATION }) {
         const toast = document.createElement('div');
         toast.className = `toast toast-${type}`;
+        toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
         
         const icon = this.getIcon(type);
         
@@ -124,7 +125,7 @@ const Toast = {
      * @param {string} message - Message
      * @param {string} title - Title (optional)
      */
-    success(message, title = 'Success') {
+    success(message, title = '') {
         return this.show({ type: 'success', title, message });
     },
 
@@ -142,7 +143,7 @@ const Toast = {
      * @param {string} message - Message
      * @param {string} title - Title (optional)
      */
-    warning(message, title = 'Warning') {
+    warning(message, title = '') {
         return this.show({ type: 'warning', title, message });
     },
 
@@ -151,7 +152,7 @@ const Toast = {
      * @param {string} message - Message
      * @param {string} title - Title (optional)
      */
-    info(message, title = 'Info') {
+    info(message, title = '') {
         return this.show({ type: 'info', title, message });
     }
 };
