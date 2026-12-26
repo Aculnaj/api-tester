@@ -187,6 +187,37 @@ const Forms = {
     },
 
     /**
+     * Name of the model currently chosen, from the dropdown or the text field
+     * @returns {string} Model name, or an empty string if none is set
+     */
+    getSelectedModel() {
+        const selected = document.getElementById('model-select')?.value;
+        if (selected && selected !== 'custom') return selected;
+        return document.getElementById('custom-model-input')?.value.trim() || '';
+    },
+
+    /**
+     * Choose a model by name. A model missing from the dropdown goes into the
+     * custom text field, so it stays visible, editable and usable.
+     * @param {string} model - Model name; empty keeps the text field's content
+     * @param {boolean} forceCustom - Use the text field even for listed models
+     */
+    selectModel(model, forceCustom = false) {
+        const modelSelect = document.getElementById('model-select');
+        const customModelInput = document.getElementById('custom-model-input');
+        if (!modelSelect || !customModelInput) return;
+
+        const isListed = !forceCustom && Boolean(model) &&
+            Array.from(modelSelect.options).some(opt => opt.value === model);
+
+        modelSelect.value = isListed ? model : 'custom';
+        if (!isListed && model && model !== 'custom') {
+            customModelInput.value = model;
+        }
+        customModelInput.classList.toggle('hidden', modelSelect.value !== 'custom');
+    },
+
+    /**
      * Set up image model type toggle
      */
     setupImageModelType() {
@@ -366,27 +397,13 @@ const Forms = {
             if (apiKeyInput) apiKeyInput.value = settings.apiKey;
         }
         
-        if (settings.model) {
-            const modelSelect = document.getElementById('model-select');
-            if (modelSelect) {
-                // Check if the model exists in the dropdown
-                const optionExists = Array.from(modelSelect.options).some(opt => opt.value === settings.model);
-                if (optionExists) {
-                    modelSelect.value = settings.model;
-                } else if (settings.model !== 'custom') {
-                    // Model not in list, keep it as custom and set customModel
-                    modelSelect.value = 'custom';
-                }
-            }
-        }
-        
         if (settings.customModel !== undefined) {
             const customModelInput = document.getElementById('custom-model-input');
-            if (customModelInput) {
-                customModelInput.value = settings.customModel;
-                customModelInput.classList.toggle('hidden', settings.model !== 'custom');
-            }
+            if (customModelInput) customModelInput.value = settings.customModel;
         }
+        
+        // After customModel, because an unlisted model replaces its value
+        if (settings.model) this.selectModel(settings.model);
         
         // Set CORS proxy toggle
         if (settings.corsProxyEnabled !== undefined) {
