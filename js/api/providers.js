@@ -577,8 +577,8 @@ const Providers = {
         const modelSelect = document.getElementById('model-select');
         if (!modelSelect) return;
 
-        // Save current value (or use provided selectedModel)
-        const currentValue = selectedModel || modelSelect.value;
+        // Remember the current model (or use provided selectedModel)
+        const currentModel = selectedModel || Forms.getSelectedModel();
 
         // Clear existing options except custom
         modelSelect.innerHTML = '<option value="custom">Custom...</option>';
@@ -591,10 +591,8 @@ const Providers = {
             modelSelect.appendChild(option);
         });
 
-        // Restore value if it exists in the list
-        if (currentValue && currentValue !== 'custom' && models.includes(currentValue)) {
-            modelSelect.value = currentValue;
-        }
+        // Restore it, as custom model if the new list does not contain it
+        Forms.selectModel(currentModel);
     },
 
     /**

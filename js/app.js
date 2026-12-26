@@ -555,34 +555,23 @@ const App = {
             Providers.updateModelSelect(models);
             
             if (models.length === 0) {
-                // No models returned, show custom input and set model to custom
-                this.showCustomModelInput();
                 Toast.warning('No models found. You can enter a custom model name.');
             } else {
                 Toast.success(`Loaded ${models.length} models`);
             }
         } catch (error) {
             console.error('Failed to fetch models:', error);
-            // Show custom model input on error so user can still enter model name
-            this.showCustomModelInput();
-            Toast.error(error.message);
+            // Requests don't need the list: keep the chosen model as editable text
+            Forms.selectModel(Forms.getSelectedModel(), true);
+            Toast.show({
+                type: 'error',
+                title: 'Could not load the model list',
+                message: `${error.message.replace(/\.?$/, '.')} You can still enter a model name and send requests.`,
+                duration: 8000
+            });
         } finally {
+            this.saveProviderSettings();
             if (refreshBtn) refreshBtn.classList.remove('is-loading');
-        }
-    },
-
-    /**
-     * Show custom model input field
-     */
-    showCustomModelInput() {
-        const modelSelect = document.getElementById('model-select');
-        const customModelInput = document.getElementById('custom-model-input');
-        
-        if (modelSelect) {
-            modelSelect.value = 'custom';
-        }
-        if (customModelInput) {
-            customModelInput.classList.remove('hidden');
         }
     },
 
